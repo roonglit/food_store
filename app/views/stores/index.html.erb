@@ -1,0 +1,19 @@
+<% content_for :title, "Stores" %>
+
+<div class="grid grid-cols-3 gap-4">
+  <% @products.each do |product| %>
+    <div class="card bg-base-100 w-96 shadow-sm">
+      <figure>
+        <%= image_tag product.cover, alt: product.name %>
+      </figure>
+      <div class="card-body">
+        <h2 class="card-title"><%= product.name %></h2>
+        <p><%= product.description %></p>
+        <div class="card-actions flex justify-between mt-2">
+          <span class="font-bold text-lg"><%= product.amount.format %></span>
+          <button class="btn btn-primary">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

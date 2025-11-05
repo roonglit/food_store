@@ -1,5 +1,5 @@
 class StoresController < ApplicationController
-  def index
+  def show
     @products = Product.all
   end
 end

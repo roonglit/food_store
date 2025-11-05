@@ -13,8 +13,10 @@
 ActiveRecord::Schema[8.1].define(version: 2025_11_05_135613) do
   create_table "products", force: :cascade do |t|
     t.integer "amount_cents", default: 0, null: false
-    t.string "amount_currency", default: "USD", null: false
+    t.string "amount_currency", default: "THB", null: false
+    t.string "cover"
     t.datetime "created_at", null: false
+    t.string "description"
     t.string "name"
     t.integer "set", default: 0
     t.datetime "updated_at", null: false

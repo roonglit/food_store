@@ -7,6 +7,7 @@ class Calculator
                 PriceContext.new(cart_or_price_context)
               end
 
+    rules = [] if rules.nil?          
     rules.each do |rule|
       context = rule.apply(context)
     end

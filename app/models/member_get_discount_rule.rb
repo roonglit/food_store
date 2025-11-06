@@ -13,7 +13,7 @@ class MemberGetDiscountRule < Rule
   protected
 
   def transform(context)
-    return context if context.cart.card_number.empty?
+    return context if context.cart.card_number.blank?
 
     discount_percentage = percentage
     discount_amount_cents = (context.current_price_cents * (discount_percentage / 100.0)).to_i

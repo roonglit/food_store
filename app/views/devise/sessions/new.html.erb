@@ -1,0 +1,17 @@
+<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+    <legend class="fieldset-legend">Login</legend>
+
+    <%= f.label :email, class: "label" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input w-full" %>
+
+    <%= f.label :password, class: "label" %>
+    <%= f.password_field :password, autocomplete: "current-password", class: "input w-full" %>
+
+    <%= f.submit "Log in", class: "btn btn-neutral mt-4" %>
+
+    <div class="mt-4 flex flex-col">
+      <%= render "devise/shared/links" %>
+    </div>
+  </fieldset>
+<% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_06_152226) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_06_163752) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "cart_id"
     t.datetime "created_at", null: false
@@ -44,10 +44,12 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_06_152226) do
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.string "name"
+    t.integer "priority", default: 0
     t.json "properties", default: {}
     t.string "type", null: false
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_rules_on_active"
+    t.index ["priority"], name: "index_rules_on_priority"
     t.index ["type"], name: "index_rules_on_type"
   end
 

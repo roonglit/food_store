@@ -44,5 +44,11 @@ class BuyXGetDiscountRule < Rule
       previous_price_cents: previous_price_cents,
       new_price_cents: @context.current_price_cents,
     }
+
+    @context.metadata[:discounted_items] = [] if @context.metadata[:discounted_items].nil?
+    @context.metadata[:discounted_items] << { 
+      name: cart_item.product.name,
+      discounted_amount_cents: discounted_amount_cents
+    }
   end
 end

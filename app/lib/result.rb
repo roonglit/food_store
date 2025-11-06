@@ -9,6 +9,14 @@ class Result
     @metadata = price_context.metadata
   end
 
+  def discounted_items
+    @metadata[:discounted_items]
+  end
+
+  def member_discount_cents
+    @metadata[:member_discount_cents] || 0
+  end
+
   def breakdown
     return "No discounts applied" if applied_rules.empty?
     

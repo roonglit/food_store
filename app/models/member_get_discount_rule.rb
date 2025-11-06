@@ -29,6 +29,8 @@ class MemberGetDiscountRule < Rule
       previous_price_cents: previous_price_cents,
       new_price_cents: context.current_price_cents
     }
+
+    context.metadata[:member_discount_cents] = discount_amount_cents
     
     context
   end

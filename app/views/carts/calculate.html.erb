@@ -1,1 +1,35 @@
-<div>Calculate</div>
+<div class="w-full p-4">
+  <h1 class="font-bold text-xl text-center w-full">Calculate Total</h1>
+  <div class="card bg-base-100 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Total (before discount)</h2>
+      <%= Money.new(@result.original_price_cents).format %>
+    </div>
+  </div>
+
+  <div class="card bg-base-100 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Discounted Items</h2>
+      <% @result.discounted_items.each do |item| %>
+        <div class="flex justify-between">
+          <strong><%= item[:name] %></strong> <span>-<%= Money.new(item[:discounted_amount_cents]).format %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+
+  <div class="card bg-base-100 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Discount from Member Card</h2>
+      <div class="flex justify-between">
+        <strong>
+          <%= @result.member_discount_cents > 0 ? "-" : "" %>
+          <%= Money.new(@result.member_discount_cents).format %>
+        </strong>
+      </div>
+    </div>
+  </div>
+
+  <%= link_to "Back to cart", cart_path, class: "btn btn-primary w-full" %>
+</div>

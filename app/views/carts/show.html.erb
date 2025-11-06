@@ -1,4 +1,9 @@
-<div>
-  <h1 class="font-bold text-4xl">Cart#show</h1>
-  <p>Find me in app/views/cart/show.html.erb</p>
+<div class="w-full">
+  <% @cart.cart_items.each do |cart_item| %>
+    <%= render partial: "cart_items/cart_item", locals: { cart_item: cart_item } %>
+  <% end %>
+
+  <div class="btn btn-primary btn-block">
+    Calculate
+  </div>
 </div>

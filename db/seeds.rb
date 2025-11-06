@@ -67,3 +67,8 @@ BuyXGetDiscountRule.find_or_initialize_by(name: "Buy 2 Get 5% Discount") do |rul
   rule.properties = { 'required_quantity' => 2, 'discount_percentage' => 5.0, 'sets' => [:orange, :pink, :green] }
   rule.save!
 end
+
+MemberGetDiscountRule.find_or_initialize_by(name: "Member Get 10% Discount") do |rule|
+  rule.properties = { 'percentage' => 10 }
+  rule.save!
+end

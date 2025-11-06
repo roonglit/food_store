@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_06_022927) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_06_134019) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "cart_id"
     t.datetime "created_at", null: false
@@ -29,14 +29,25 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_06_022927) do
   end
 
   create_table "products", force: :cascade do |t|
-    t.integer "amount_cents", default: 0, null: false
-    t.string "amount_currency", default: "THB", null: false
     t.string "cover"
     t.datetime "created_at", null: false
     t.string "description"
     t.string "name"
+    t.integer "price_cents", default: 0, null: false
+    t.string "price_currency", default: "THB", null: false
     t.integer "set", default: 0
     t.datetime "updated_at", null: false
+  end
+
+  create_table "rules", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.json "properties", default: {}
+    t.string "type", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_rules_on_active"
+    t.index ["type"], name: "index_rules_on_type"
   end
 
   create_table "users", force: :cascade do |t|

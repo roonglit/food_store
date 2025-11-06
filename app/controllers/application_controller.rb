@@ -6,8 +6,9 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :authenticate_user!
-  before_action :set_cart 
+  before_action :set_cart, unless: :devise_controller?
 
+  private
 
   def set_cart
     @cart = current_user.cart

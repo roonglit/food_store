@@ -4,39 +4,22 @@
   <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
     <legend class="fieldset-legend">Sign up</legend>
 
-    <label class="label">Email</label>
-    <input type="email" class="input" placeholder="Email" />
-    <%= f.label :email, c %>
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+    <%= f.label :email, class: "label" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input w-full" %>
 
-    <label class="label">Password</label>
-    <input type="password" class="input" placeholder="Password" />
-
-    <button class="btn btn-neutral mt-4">Login</button>
-  </fieldset>
-
-
-
-  <div class="field">
-    
-  </div>
-
-  <div class="field">
-    <%= f.label :password %>
+    <%= f.label :password, class: "label" %>
     <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
+      <span class="text-sm text-base-content/70 ml-1">(<%= @minimum_password_length %> characters minimum)</span>
+    <% end %>
+    <%= f.password_field :password, autocomplete: "new-password", class: "input w-full" %>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+    <%= f.label :password_confirmation, class: "label" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input w-full" %>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
+    <%= f.submit "Sign up", class: "btn btn-neutral mt-4" %>
+
+    <div class="mt-4 flex flex-col">
+      <%= render "devise/shared/links" %>
+    </div>
+  </fieldset>
 <% end %>
-
-<%= render "devise/shared/links" %>

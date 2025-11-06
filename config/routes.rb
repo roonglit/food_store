@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resource :store, only: %i[ show ]
   resource :cart, only: %i[ show ] do
     get :dropdown
+    get :calculate
   end
   resources :cart_items, only: %i[ create update]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

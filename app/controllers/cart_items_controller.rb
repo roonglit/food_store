@@ -7,7 +7,7 @@ class CartItemsController < ApplicationController
 
     @cart_item.quantity = @cart_item.quantity + 1
 
-    p @cart_item
+    @cart_item.save
   end
 
   private

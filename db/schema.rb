@@ -15,7 +15,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_06_022927) do
     t.integer "cart_id"
     t.datetime "created_at", null: false
     t.integer "product_id", null: false
-    t.string "quantity"
+    t.integer "quantity", default: 0
     t.datetime "updated_at", null: false
     t.index ["cart_id"], name: "index_cart_items_on_cart_id"
     t.index ["product_id"], name: "index_cart_items_on_product_id"

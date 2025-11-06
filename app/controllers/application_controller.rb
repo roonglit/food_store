@@ -6,4 +6,11 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :authenticate_user!
+  before_action :set_cart 
+
+
+  def set_cart
+    @cart = current_user.cart
+    @cart ||= Cart.create(user: current_user)
+  end
 end

@@ -6,12 +6,17 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :authenticate_user!
-  before_action :set_cart, unless: :devise_controller?
+  # before_action :set_cart, unless: :devise_controller?
 
   private
 
-  def set_cart
-    @cart = current_user.cart
-    @cart ||= Cart.create(user: current_user)
-  end
+  # def set_cart
+  #   p "Setting cart for user #{current_user.id}" 
+  #   p "Current cart: #{current_user.cart&.id || 'none'}"
+  #   if current_user.cart.present?
+  #     @cart = current_user.cart
+  #   else
+  #     @cart = Cart.create(user: current_user)
+  #   end
+  # end
 end

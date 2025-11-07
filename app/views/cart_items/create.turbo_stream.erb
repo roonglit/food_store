@@ -1,1 +1,5 @@
-<%= turbo_stream.replace "cart_dropdown", partial: "carts/cart_dropdown" %>
+<% if @error_message %>
+  <%= turbo_stream.append "toast_container", partial: "layouts/toast", locals: { message: @error_message, type: "error" } %>
+<% else %>
+  <%= turbo_stream.replace "cart_dropdown", partial: "carts/cart_dropdown" %>
+<% end %>

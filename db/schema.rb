@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_06_163752) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_07_152942) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "cart_id"
     t.datetime "created_at", null: false
@@ -40,6 +40,17 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_06_163752) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "reservations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "expires_at", null: false
+    t.integer "product_id", null: false
+    t.datetime "reserved_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["product_id"], name: "index_reservations_on_product_id", unique: true
+    t.index ["user_id"], name: "index_reservations_on_user_id"
+  end
+
   create_table "rules", force: :cascade do |t|
     t.boolean "active", default: true
     t.datetime "created_at", null: false
@@ -66,4 +77,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_06_163752) do
   end
 
   add_foreign_key "cart_items", "products"
+  add_foreign_key "reservations", "products"
+  add_foreign_key "reservations", "users"
 end

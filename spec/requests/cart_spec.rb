@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Carts", type: :request do
+describe "Carts" do
   describe "GET /cart" do
     let(:user) { create(:user, :with_cart) }
 

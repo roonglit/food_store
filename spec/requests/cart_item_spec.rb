@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "CartItems", type: :request do
+describe "CartItems" do
   describe "POST /cart_items" do
     let(:user) { create(:user, :with_cart) }
     let(:product) { create(:product, :green_set) }

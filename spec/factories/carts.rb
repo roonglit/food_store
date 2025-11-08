@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :cart do
     association :user
-    card_number { "" }
 
     trait :with_card_number do
       card_number { "1234567890" }

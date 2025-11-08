@@ -138,7 +138,7 @@ describe Calculator do
           expect(result.final_price_cents).to eq(10000)
           expect(result.total_savings_cents).to eq(0)
           expect(result.applied_rules).to be_empty
-          expect(result.discounted_items).to be_nil
+          expect(result.discounted_items).to be_empty
         end
       end
     end

@@ -1,33 +1,9 @@
 class CartItemsController < ApplicationController
   before_action :set_cart
   before_action :set_cart_item, only: %i[ update ]
+  before_action :reserve_red_product, only: %i[ create ]
 
   def create
-    product = Product.find(cart_item_params[:product_id])
-
-    # Check reservation for red products
-    if product.red?
-      reservation = product.reservation
-
-      if reservation && !reservation.expired?
-        # Active reservation exists
-        if reservation.user_id != current_user.id
-          # Someone else has it reserved
-          @error_message = "Red Set is currently reserved by another customer. Please try again later."
-          return
-        end
-        # else: current_user already has the reservation, allow them to continue
-      else
-        reservation&.destroy if reservation&.expired?
-
-        product.create_reservation!(
-          user: current_user,
-          reserved_at: Time.current,
-          expires_at: 1.hour.from_now
-        )
-      end
-    end
-
     # find cart item which contains the product id or create a new one
     @cart_item = @cart.cart_items.where(product_id: cart_item_params[:product_id]).first_or_create
 
@@ -59,5 +35,33 @@ class CartItemsController < ApplicationController
 
     def set_cart_item
       @cart_item = @cart.cart_items.find(params[:id])
+    end
+
+    def reserve_red_product
+      product = Product.find(cart_item_params[:product_id])
+
+      # Check reservation for red products
+      if product.red?
+        reservation = product.reservation
+ 
+        if reservation && !reservation.expired?
+          # Active reservation exists
+          if reservation.user_id != current_user.id
+            # Someone else has it reserved
+            @error_message = "Red Set is currently reserved by another customer. Please try again later."
+            render :create
+            return
+          end
+          # else: current_user already has the reservation, allow them to continue
+        else
+          reservation&.destroy if reservation&.expired?
+
+          product.create_reservation!(
+            user: current_user,
+            reserved_at: Time.current,
+            expires_at: 1.hour.from_now
+          )
+        end
+      end
     end
 end

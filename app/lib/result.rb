@@ -10,7 +10,7 @@ class Result
   end
 
   def discounted_items
-    @metadata[:discounted_items]
+    @metadata[:discounted_items] || []
   end
 
   def member_discount_cents

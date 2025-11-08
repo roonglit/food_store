@@ -1,4 +1,6 @@
 class Cart < ApplicationRecord
+  attr_accessor :card_number
+  
   belongs_to :user
   has_many :cart_items
 

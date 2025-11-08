@@ -22,7 +22,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_07_152942) do
   end
 
   create_table "carts", force: :cascade do |t|
-    t.string "card_number", default: ""
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id"

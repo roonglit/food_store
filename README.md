@@ -24,14 +24,13 @@ docker run -it -p 80:80 food_store
 ### Using the Application
 
 1. **Register an Account**
-   - Navigate to the homepage
-   - Click on "Sign Up" or register link
+   - Click on "Sign Up" link
    - Fill in your details and create an account
 
 2. **Add Items to Cart**
    - Browse the available products
    - Click "Add to Cart" for items you want to purchase
-   - Specify the quantity as needed
+   - You can see number of items changed on the cart icon (top-right of the page)
 
 3. **View Your Cart**
    - Click the cart icon at the top of the page
@@ -39,7 +38,7 @@ docker run -it -p 80:80 food_store
 
 4. **Manage Cart Items**
    - Increase or decrease the quantity of items
-   - Remove items by setting quantity to 0 or using the remove button
+   - Remove items by decrease the quantity to reach zero
 
 5. **Calculate Total with Discounts**
    - Click the "Calculate" button

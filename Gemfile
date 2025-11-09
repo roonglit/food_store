@@ -42,7 +42,7 @@ gem "image_processing", "~> 1.2"
 
 gem "money-rails"
 gem "tailwindcss-rails"
-gem "devise"
+gem "devise", github: "heartcombo/devise", branch: :main
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
